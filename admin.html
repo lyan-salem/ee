@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5eb">
+<title>RU MATCHA — Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#f7f5eb;
+  --paper:#fffdf7;
+  --red:#8f171d;
+  --red-dark:#741218;
+  --sage:#858b68;
+  --ink:#34372b;
+  --line:rgba(133,139,104,.30);
+}
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+  font-family:'Tajawal',sans-serif!important;
+  font-style:normal!important;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+.number{
+  font-family:'Tajawal',sans-serif!important;
+  font-style:normal!important;
+  font-weight:500!important;
+}
+
+.topline{
+  height:9px;
+  background:repeating-linear-gradient(
+    90deg,#d9e7e8 0 13px,#f8f6ed 13px 27px
+  );
+  border-bottom:1px solid var(--line);
+}
+
+header{
+  width:min(1180px,calc(100% - 40px));
+  margin:auto;
+  min-height:88px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  gap:16px;
+}
+
+.brand{
+  font-size:29px;
+  font-weight:700;
+  letter-spacing:.17em;
+  color:var(--red);
+  text-decoration:none;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.sub{
+  color:var(--sage);
+  font-size:11px;
+  letter-spacing:.08em;
+}
+
+button{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  border:1px solid var(--red);
+  background:var(--red);
+  color:#fffaf0;
+  padding:12px 17px;
+  cursor:pointer;
+  transition:.2s;
+  border-radius:5px;
+}
+
+button:hover{
+  background:var(--red-dark);
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:wait;
+}
+
+.language-button{
+  background:transparent;
+  color:var(--red);
+  min-width:48px;
+  padding:9px 13px;
+}
+
+.language-button:hover{
+  background:#f0e9df;
+}
+
+.secondary{
+  background:transparent;
+  color:var(--red);
+}
+
+.secondary:hover{
+  background:#f5eee8;
+}
+
+main{
+  width:min(1180px,calc(100% - 40px));
+  margin:48px auto 90px;
+}
+
+.heading{
+  margin-bottom:28px;
+}
+
+.eyebrow{
+  color:var(--sage);
+  font-size:11px;
+  letter-spacing:.08em;
+  margin:0 0 10px;
+}
+
+.heading h1{
+  font-size:48px;
+  font-weight:600;
+  line-height:1.2;
+  color:var(--red);
+  margin:0;
+}
+
+.heading p:last-child{
+  color:#777968;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:26px;
+  border-radius:5px;
+}
+
+.login-panel{
+  max-width:460px;
+  margin:35px auto;
+}
+
+.panel h2{
+  font-size:27px;
+  font-weight:600;
+  color:var(--red);
+  margin:0 0 18px;
+}
+
+label{
+  display:grid;
+  gap:7px;
+  color:#777968;
+  font-size:13px;
+  margin:13px 0;
+}
+
+input{
+  width:100%;
+  border:1px solid var(--line);
+  background:#fff;
+  padding:13px;
+  color:var(--ink);
+  font-size:14px;
+  border-radius:5px;
+  outline:none;
+}
+
+input:focus{
+  border-color:var(--sage);
+}
+
+.hidden{
+  display:none!important;
+}
+
+.message{
+  min-height:22px;
+  margin:12px 0;
+  color:var(--red);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+
+.toolbar-left,
+.toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* STATISTICS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin:25px 0;
+}
+
+.stat{
+  background:#f0efe5;
+  border:1px solid var(--line);
+  padding:21px;
+  text-align:start;
+  cursor:pointer;
+  transition:.2s;
+  min-width:0;
+  border-radius:5px;
+}
+
+.stat:hover{
+  border-color:var(--red);
+  background:#ebe9dd;
+}
+
+.stat.active{
+  border:1px solid var(--red);
+  background:#fffaf0;
+}
+
+.stat span{
+  display:block;
+  color:#777968;
+  font-size:13px;
+}
+
+.stat strong{
+  display:block;
+  color:var(--red);
+  font-size:36px;
+  font-weight:600;
+  margin-top:7px;
+}
+
+.stat small{
+  display:block;
+  color:#858b68;
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* ORDERS */
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:35px 0 18px;
+}
+
+.section-heading h2{
+  font-size:28px;
+  font-weight:600;
+  color:var(--red);
+  margin:0;
+}
+
+.section-count{
+  font-size:13px;
+  color:var(--sage);
+}
+
+.orders{
+  display:grid;
+  gap:16px;
+}
+
+.order-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:23px;
+  transition:.2s;
+  border-radius:5px;
+}
+
+.order-card.completed-card{
+  border-color:rgba(133,139,104,.55);
+}
+
+.order-card.cancelled-card{
+  border-color:rgba(143,23,29,.35);
+}
+
+.order-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:16px;
+}
+
+.order-date{
+  font-size:12px;
+  color:#777968;
+  line-height:1.8;
+}
+
+.status-badge{
+  display:inline-block;
+  padding:7px 12px;
+  background:#f0efe5;
+  color:var(--sage);
+  font-size:12px;
+  border:1px solid var(--line);
+  border-radius:4px;
+}
+
+.status-badge.done{
+  background:#e9eddf;
+  color:#65734e;
+  border-color:#c9d2b9;
+}
+
+.status-badge.cancelled{
+  background:#f5e8e5;
+  color:var(--red);
+  border-color:#e5c7c4;
+}
+
+.customer{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  padding:18px 0;
+}
+
+.detail-label{
+  font-size:12px;
+  color:var(--sage);
+  letter-spacing:.02em;
+}
+
+.detail-value{
+  font-size:14px;
+  margin-top:6px;
+  overflow-wrap:anywhere;
+  line-height:1.8;
+}
+
+.items{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+}
+
+.items-title{
+  color:var(--sage);
+  font-size:13px;
+  margin-bottom:9px;
+}
+
+.item-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  font-size:13px;
+  border-bottom:1px dashed #e6d9c5;
+}
+
+.item-row:last-child{
+  border-bottom:0;
+}
+
+.order-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  padding-top:17px;
+}
+
+.total{
+  font-size:25px;
+  font-weight:600;
+  color:var(--red);
+  margin-top:3px;
+}
+
+/* ACTION BUTTONS */
+
+.order-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.status-actions{
+  justify-content:flex-end;
+  max-width:100%;
+}
+
+.status-stage-button{
+  min-width:112px;
+  padding:12px 15px;
+  border:1px solid var(--line);
+  background:#f5f2e8;
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+
+.status-stage-button:hover{
+  border-color:var(--sage);
+  background:#ececdf;
+}
+
+
+
+.status-stage-button.active{
+  border-color:var(--sage);
+  background:var(--sage);
+  color:#fff;
+}
+
+.status-stage-button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.complete-button{
+  min-width:145px;
+  background:var(--red);
+  padding:13px 20px;
+}
+
+.cancel-button{
+  min-width:115px;
+  background:transparent;
+  color:var(--red);
+  border:1px solid var(--red);
+  padding:13px 18px;
+}
+
+.cancel-button:hover{
+  background:#f5e8e5;
+}
+
+.restore-button{
+  min-width:145px;
+  background:var(--sage);
+  border-color:var(--sage);
+  color:white;
+  padding:13px 20px;
+}
+
+.restore-button:hover{
+  background:#6f7654;
+}
+
+.completed-button{
+  background:#858b68;
+  border-color:#858b68;
+  cursor:default;
+}
+
+.completed-button:hover{
+  background:#858b68;
+}
+
+.empty{
+  padding:45px 20px;
+  text-align:center;
+  color:#777968;
+  background:var(--paper);
+  border:1px solid var(--line);
+  font-size:14px;
+  line-height:2;
+  border-radius:5px;
+}
+
+.empty strong{
+  display:block;
+  font-size:24px;
+  font-weight:600;
+  color:var(--red);
+  margin-bottom:5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:620px){
+
+  header{
+    min-height:74px;
+    width:calc(100% - 28px);
+  }
+
+  .brand{
+    font-size:21px;
+  }
+
+  .header-right{
+    gap:9px;
+  }
+
+  .sub{
+    font-size:10px;
+  }
+
+  main{
+    width:calc(100% - 28px);
+    margin:35px auto 60px;
+  }
+
+  .heading h1{
+    font-size:38px;
+  }
+
+  .heading p:last-child{
+    font-size:13px;
+  }
+
+  .panel{
+    padding:20px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .stat{
+    padding:15px 13px;
+  }
+
+  .stat strong{
+    font-size:29px;
+  }
+
+  .stat span{
+    font-size:12px;
+  }
+
+  .stat small{
+    font-size:10px;
+    line-height:1.6;
+  }
+
+  .customer{
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+
+  .order-card{
+    padding:16px;
+  }
+
+  .order-bottom{
+    align-items:stretch;
+  }
+
+  .order-actions{
+    width:100%;
+    flex-direction:column;
+  }
+
+  .order-actions button{
+    width:100%;
+  }
+
+  .status-stage-button{
+    width:100%;
+  }
+
+  .section-heading h2{
+    font-size:24px;
+  }
+
+  .toolbar-right button{
+    padding:10px 12px;
+  }
+}
+
+@media(max-width:350px){
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .customer{
+    grid-template-columns:1fr;
+  }
+
+  .brand{
+    font-size:18px;
+  }
+}
+
+/* MOBILE-FIRST FINISH — RU MATCHA ADMIN */
+
+html,
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+button,
+input{
+  max-width:100%;
+}
+
+@media(max-width:620px){
+
+  header{
+    width:calc(100% - 24px);
+    min-height:68px;
+    gap:8px;
+    padding:10px 0;
+  }
+
+  .brand{
+    font-size:clamp(17px,5vw,21px);
+    letter-spacing:.10em;
+    white-space:nowrap;
+  }
+
+  .header-right{
+    gap:7px;
+    min-width:0;
+  }
+
+  .sub{
+    font-size:9px;
+    white-space:nowrap;
+  }
+
+  .language-button{
+    min-width:42px;
+    padding:8px 10px;
+  }
+
+  main{
+    width:calc(100% - 24px);
+    margin:26px auto 42px;
+  }
+
+  .heading{
+    margin-bottom:20px;
+  }
+
+  .heading h1{
+    font-size:clamp(29px,8vw,38px);
+    line-height:1.35;
+  }
+
+  .heading p:last-child{
+    margin-top:8px;
+    line-height:1.8;
+  }
+
+  .panel{
+    padding:16px;
+    border-radius:9px;
+  }
+
+  .login-panel{
+    width:100%;
+    margin:22px auto;
+  }
+
+  .panel h2{
+    font-size:23px;
+  }
+
+  input{
+    min-height:46px;
+    font-size:16px;
+  }
+
+  button{
+    min-height:42px;
+    border-radius:7px;
+    touch-action:manipulation;
+  }
+
+  .toolbar{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    margin:18px 0;
+  }
+
+  .toolbar-left,
+  .toolbar-right{
+    width:100%;
+  }
+
+  .toolbar-right{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .toolbar-right button{
+    width:100%;
+    min-width:0;
+    padding:10px 7px;
+    font-size:12px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    margin:18px 0 24px;
+  }
+
+  .stat{
+    min-height:112px;
+    padding:13px 11px;
+    border-radius:9px;
+  }
+
+  .stat span{
+    font-size:12px;
+    line-height:1.5;
+  }
+
+  .stat strong{
+    font-size:clamp(25px,7vw,31px);
+    line-height:1.2;
+    overflow-wrap:anywhere;
+  }
+
+  .stat small{
+    font-size:10px;
+    line-height:1.55;
+  }
+
+  .section-heading{
+    margin:25px 0 13px;
+    align-items:center;
+  }
+
+  .section-heading h2{
+    font-size:21px;
+    line-height:1.4;
+  }
+
+  .section-count{
+    font-size:11px;
+  }
+
+  .orders{
+    gap:12px;
+  }
+
+  .order-card{
+    padding:14px;
+    border-radius:9px;
+    min-width:0;
+  }
+
+  .order-top{
+    gap:9px;
+    padding-bottom:12px;
+    align-items:center;
+  }
+
+  .order-date{
+    font-size:11px;
+    overflow-wrap:anywhere;
+  }
+
+  .status-badge{
+    padding:6px 9px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+
+  .customer{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px 10px;
+    padding:14px 0;
+  }
+
+  .detail-label{
+    font-size:11px;
+  }
+
+  .detail-value{
+    font-size:13px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  .items{
+    padding:12px 0;
+  }
+
+  .items-title{
+    font-size:12px;
+  }
+
+  .item-row{
+    align-items:flex-start;
+    gap:8px;
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .item-row span:first-child{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+
+  .item-row span:last-child{
+    flex-shrink:0;
+    white-space:nowrap;
+  }
+
+  .order-bottom{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:13px;
+    padding-top:14px;
+  }
+
+  .total{
+    font-size:23px;
+  }
+
+  .order-actions,
+  .status-actions{
+    display:grid;
+    grid-template-columns:1fr;
+    width:100%;
+    max-width:none;
+    gap:8px;
+  }
+
+  .order-actions button,
+  .status-actions button,
+  .status-stage-button{
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    padding:10px 12px;
+    font-size:13px;
+    white-space:normal;
+  }
+
+  .empty{
+    padding:32px 15px;
+    border-radius:9px;
+  }
+
+  .empty strong{
+    font-size:21px;
+  }
+
+  .message{
+    overflow-wrap:anywhere;
+  }
+}
+
+@media(max-width:380px){
+
+  header{
+    width:calc(100% - 20px);
+  }
+
+  main{
+    width:calc(100% - 20px);
+  }
+
+  .sub{
+    display:none;
+  }
+
+  .stats{
+    gap:7px;
+  }
+
+  .stat{
+    padding:11px 9px;
+  }
+
+  .customer{
+    gap:12px 8px;
+  }
+
+  .order-card{
+    padding:12px;
+  }
+}
+
+@media(max-width:350px){
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .customer{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .brand{
+    font-size:17px;
+  }
+
+  .toolbar-right{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Respect reduced-motion settings */
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<header>
+  <a class="brand" href="index.html">RU MATCHA</a>
+
+  <div class="header-right">
+    <span class="sub" data-i="admin">Private admin</span>
+    <button class="language-button" id="languageButton" type="button">EN</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="heading">
+    <p class="eyebrow" data-i="eyebrow">RU MATCHA · ORDER MANAGEMENT</p>
+    <h1 data-i="title">إدارة الطلبات</h1>
+    <p data-i="description">مرحباً بك في لوحة إدارة طلبات RU MATCHA.</p>
+  </div>
+
+  <section class="panel login-panel" id="loginPanel">
+
+    <h2 data-i="loginTitle">تسجيل دخول الأدمن</h2>
+
+    <form id="loginForm">
+
+      <label>
+        <span data-i="email">البريد الإلكتروني</span>
+        <input id="email" type="email" autocomplete="username" required>
+      </label>
+
+      <label>
+        <span data-i="password">كلمة المرور</span>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button id="loginButton" type="submit" style="width:100%;margin-top:8px">
+        <span data-i="signIn">تسجيل الدخول</span>
+      </button>
+
+    </form>
+
+    <p class="message" id="loginMessage" role="status"></p>
+
+  </section>
+
+  <section id="dashboard" class="hidden">
+
+    <div class="toolbar">
+
+      <div class="toolbar-left">
+        <span id="signedInAs" style="font-size:13px;color:#777968"></span>
+      </div>
+
+      <div class="toolbar-right">
+
+        <button class="secondary" id="refreshButton" type="button" data-i="refresh">
+          تحديث
+        </button>
+
+        <button class="secondary" id="signOutButton" type="button" data-i="signOut">
+          تسجيل الخروج
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat active" data-view="today">
+        <span data-i="todayOrders">الطلبات النشطة</span>
+        <strong id="allCount">0</strong>
+        <small data-i="todayHint">الطلبات الجديدة وغير المجهزة</small>
+      </div>
+
+      <div class="stat" data-view="pending">
+        <span data-i="pendingOrders">قيد التجهيز</span>
+        <strong id="pendingCount">0</strong>
+        <small data-i="pendingHint">الطلبات التي بدأ تجهيزها</small>
+      </div>
+
+      <div class="stat" data-view="completed">
+        <span data-i="completedOrders">تم التوصيل</span>
+        <strong id="completedCount">0</strong>
+        <small data-i="completedHint">الطلبات المكتملة اليوم</small>
+      </div>
+
+      <div class="stat" data-view="cancelled">
+        <span data-i="cancelledOrders">الطلبات الملغاة</span>
+        <strong id="cancelledCount">0</strong>
+        <small data-i="cancelledHint">الطلبات الملغاة اليوم</small>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+      <h2 id="listTitle">الطلبات النشطة</h2>
+      <span class="section-count" id="listCount">0</span>
+    </div>
+
+    <p class="message" id="dashboardMessage" role="status"></p>
+
+    <div class="orders" id="ordersList"></div>
+
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* SUPABASE */
+
+const SUPABASE_URL = "https://lajkkqedshzuhjqperua.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_lMYsTLO0WU-hVIHPno3N8g_qOHSwwq9";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+/* ELEMENTS */
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
+const ordersList = document.getElementById("ordersList");
+
+let cachedOrders = [];
+let currentView = "today";
+let currentLanguage = "ar";
+
+/* TRANSLATIONS */
+
+const translations = {
+
+  ar:{
+    admin:"لوحة الإدارة الخاصة",
+    eyebrow:"RU MATCHA · إدارة الطلبات",
+    title:"إدارة الطلبات",
+    description:"مرحباً بك في لوحة إدارة طلبات RU MATCHA.",
+    loginTitle:"تسجيل دخول الأدمن",
+    email:"البريد الإلكتروني",
+    password:"كلمة المرور",
+    signIn:"تسجيل الدخول",
+    refresh:"تحديث",
+    signOut:"تسجيل الخروج",
+
+    todayOrders:"الطلبات النشطة",
+    todayHint:"الطلبات الجديدة وغير المجهزة",
+
+    pendingOrders:"قيد التجهيز",
+    pendingHint:"الطلبات التي بدأ تجهيزها",
+
+    completedOrders:"تم التوصيل",
+    completedHint:"الطلبات المكتملة اليوم",
+
+    cancelledOrders:"الطلبات الملغاة",
+    cancelledHint:"الطلبات الملغاة اليوم",
+
+    todayTitle:"الطلبات النشطة",
+    pendingTitle:"الطلبات قيد التجهيز",
+    completedTitle:"الطلبات التي تم توصيلها",
+    cancelledTitle:"الطلبات الملغاة",
+
+    customer:"اسم العميل",
+    mobile:"رقم الجوال",
+    payment:"طريقة الدفع",
+    pickup:"طريقة الاستلام",
+    pickupValue:"الاستلام من RU MATCHA",
+
+    online:"دفع إلكتروني",
+    cash:"الدفع عند الاستلام",
+
+    total:"الإجمالي",
+    items:"تفاصيل الطلب",
+
+    complete:"تم الإنجاز",
+    completed:"تم التوصيل",
+    cancelled:"ملغي",
+
+    restore:"إرجاع الطلب",
+
+    new:"جديد",
+    preparing:"قيد التجهيز",
+    ready:"تم الطلب",
+
+    noOrders:"لا توجد طلبات هنا",
+    noOrdersText:"ستظهر الطلبات هنا عند وصولها.",
+
+    order:"طلب",
+    count:"طلب",
+
+    loading:"جاري تحميل الطلبات...",
+    loaded:"تم تحديث الطلبات بنجاح.",
+
+    updateError:"تعذر تحديث الطلب. حاولي مرة أخرى.",
+    loginError:"تعذر تسجيل الدخول. تأكدي من البريد وكلمة المرور.",
+    notAdmin:"هذا الحساب غير مصرح له بالدخول.",
+    verifyError:"تعذر التحقق من صلاحيات الأدمن.",
+
+    signOutMessage:"تم تسجيل الخروج.",
+
+    saving:"جاري الحفظ...",
+    saved:"تم تحديث الطلب بنجاح!",
+    cancelledSaved:"تم إلغاء الطلب بنجاح!",
+    restored:"تم إرجاع الطلب بنجاح!",
+
+    paymentCash:"نقداً",
+    paymentOnline:"إلكتروني",
+
+    stageOrdered:"تم الطلب",
+    stagePreparing:"قيد التجهيز",
+    stageDelivered:"تم التوصيل",
+
+    statusUpdated:"تم تحديث حالة الطلب بنجاح."
+  },
+
+  en:{
+    admin:"Private admin",
+    eyebrow:"RU MATCHA · ORDER MANAGEMENT",
+    title:"Orders dashboard",
+    description:"Welcome to your RU MATCHA order management dashboard.",
+    loginTitle:"Admin sign in",
+    email:"Email address",
+    password:"Password",
+    signIn:"SIGN IN",
+    refresh:"REFRESH",
+    signOut:"SIGN OUT",
+
+    todayOrders:"Active orders",
+    todayHint:"New orders waiting to be prepared",
+
+    pendingOrders:"Preparing",
+    pendingHint:"Orders currently being prepared",
+
+    completedOrders:"Delivered",
+    completedHint:"Orders completed today",
+
+    cancelledOrders:"Cancelled orders",
+    cancelledHint:"Orders cancelled today",
+
+    todayTitle:"Active orders",
+    pendingTitle:"Orders being prepared",
+    completedTitle:"Delivered orders",
+    cancelledTitle:"Cancelled orders",
+
+    customer:"Customer",
+    mobile:"Mobile",
+    payment:"Payment method",
+    pickup:"Pickup method",
+    pickupValue:"At RU MATCHA",
+
+    online:"Online payment",
+    cash:"Pay at pickup",
+
+    total:"Total",
+    items:"Order details",
+
+    complete:"Mark as completed",
+    completed:"Delivered",
+    cancelled:"Cancelled",
+
+    restore:"Restore order",
+
+    new:"New",
+    preparing:"Preparing",
+    ready:"Order received",
+
+    noOrders:"No orders here",
+    noOrdersText:"New orders will appear here.",
+
+    order:"Order",
+    count:"orders",
+
+    loading:"Loading orders...",
+    loaded:"Orders updated successfully.",
+
+    updateError:"Could not update this order. Please try again.",
+    loginError:"Sign in failed. Check your email and password.",
+    notAdmin:"This account is not authorized.",
+    verifyError:"Could not verify administrator access.",
+
+    signOutMessage:"You have signed out.",
+
+    saving:"Saving...",
+    saved:"Order updated successfully!",
+    cancelledSaved:"Order cancelled successfully!",
+    restored:"Order restored successfully!",
+
+    paymentCash:"Cash",
+    paymentOnline:"Online",
+
+    stageOrdered:"Order received",
+    stagePreparing:"Preparing",
+    stageDelivered:"Delivered",
+
+    statusUpdated:"Order status updated successfully."
+  }
+
+};
+
+/* TRANSLATION HELPER */
+
+function t(key){
+  return translations[currentLanguage]?.[key] || key;
+}
+
+/* LANGUAGE */
+
+function applyLanguage(){
+
+  document.documentElement.lang = currentLanguage;
+
+  document.documentElement.dir =
+    currentLanguage === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i]").forEach(element=>{
+    element.textContent = t(element.dataset.i);
+  });
+
+  document.getElementById("languageButton").textContent =
+    currentLanguage === "ar" ? "EN" : "AR";
+
+  document.getElementById("listTitle").textContent =
+    getViewTitle();
+
+  const signedInUser =
+    document.getElementById("signedInAs");
+
+  if(signedInUser.dataset.email){
+
+    signedInUser.textContent = currentLanguage === "ar"
+      ? `مسجل الدخول: ${signedInUser.dataset.email}`
+      : `Signed in: ${signedInUser.dataset.email}`;
+
+  }
+
+  renderOrders();
+}
+
+document.getElementById("languageButton")
+.addEventListener("click",()=>{
+
+  currentLanguage =
+    currentLanguage === "ar" ? "en" : "ar";
+
+  localStorage.setItem(
+    "ruAdminLanguage",
+    currentLanguage
+  );
+
+  applyLanguage();
+
+});
+
+currentLanguage =
+  localStorage.getItem("ruAdminLanguage") || "ar";
+
+if(!translations[currentLanguage]){
+  currentLanguage = "ar";
+}
+
+applyLanguage();
+
+/* HELPERS */
+
+function escapeHtml(value){
+
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    "\"":"&quot;",
+    "'":"&#39;"
+
+  })[char]);
+
+}
+
+function sar(value){
+
+  const amount = Number(value || 0)
+    .toFixed(2)
+    .replace(/\.00$/,"");
+
+  return currentLanguage === "ar"
+    ? `${amount} ر.س`
+    : `${amount} SAR`;
+
+}
+
+function dateText(value){
+
+  const date = new Date(value);
+
+  if(Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleString(
+    currentLanguage === "ar" ? "ar-SA" : "en-SA",
+    {
+      timeZone:"Asia/Riyadh",
+      dateStyle:"medium",
+      timeStyle:"short"
+    }
+  );
+
+}
+
+/* RIYADH DATE */
+
+function getRiyadhDate(value){
+
+  const date = new Date(value);
+
+  if(Number.isNaN(date.getTime())) return "";
+
+  return new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Asia/Riyadh",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  }).format(date);
+
+}
+
+function isToday(order){
+
+  const orderDate = order.order_day
+    ? String(order.order_day).slice(0,10)
+    : getRiyadhDate(order.created_at);
+
+  return orderDate === getRiyadhDate(new Date());
+
+}
+
+/* MESSAGES */
+
+function setMessage(element,message,isError=true){
+
+  element.textContent = message;
+
+  element.style.color = isError
+    ? "var(--red)"
+    : "var(--sage)";
+
+}
+
+/* DASHBOARD FILTERS */
+
+/*
+الطلبات الجديدة والطلبات التي تم استلامها
+تبقى في النشطة حتى لو تغير اليوم.
+*/
+
+function getTodayOrders(){
+
+  return cachedOrders.filter(order=>
+    order.status === "new" ||
+    order.status === "ready"
+  );
+
+}
+
+/*
+الطلبات قيد التجهيز تظهر في قسم مستقل.
+ولا تعود إلى الطلبات النشطة.
+*/
+
+function getPendingOrders(){
+
+  return cachedOrders.filter(order=>
+    order.status === "preparing"
+  );
+
+}
+
+/*
+الطلبات المكتملة تظهر ضمن طلبات يومها.
+*/
+
+function getCompletedOrders(){
+
+  return cachedOrders.filter(order=>
+    order.status === "completed" &&
+    isToday(order)
+  );
+
+}
+
+/*
+الطلبات الملغاة تظهر ضمن طلبات يومها.
+*/
+
+function getCancelledOrders(){
+
+  return cachedOrders.filter(order=>
+    order.status === "cancelled" &&
+    isToday(order)
+  );
+
+}
+
+/* ADMIN VERIFICATION */
+
+async function verifyAdmin(user){
+
+  const {data,error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error) throw error;
+
+  return Boolean(data);
+
+}
+
+/* SHOW DASHBOARD */
+
+async function showDashboard(user){
+
+  try{
+
+    const isAdmin = await verifyAdmin(user);
+
+    if(!isAdmin){
+
+      await db.auth.signOut();
+
+      loginPanel.classList.remove("hidden");
+      dashboard.classList.add("hidden");
+
+      setMessage(loginMessage,t("notAdmin"));
+
+      return;
+
+    }
+
+    loginPanel.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    const signedInElement =
+      document.getElementById("signedInAs");
+
+    signedInElement.dataset.email =
+      user.email || "Admin";
+
+    signedInElement.textContent =
+      currentLanguage === "ar"
+        ? `مسجل الدخول: ${user.email || "الأدمن"}`
+        : `Signed in: ${user.email || "Admin"}`;
+
+    await loadOrders();
+
+  }catch(error){
+
+    console.error(error);
+
+    await db.auth.signOut();
+
+    loginPanel.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+
+    setMessage(loginMessage,t("verifyError"));
+
+  }
+
+}
+
+/* LOGIN */
+
+document.getElementById("loginForm")
+.addEventListener("submit",async event=>{
+
+  event.preventDefault();
+
+  const button =
+    document.getElementById("loginButton");
+
+  button.disabled = true;
+
+  setMessage(loginMessage,t("saving"),false);
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  try{
+
+    const {data,error} = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if(error) throw error;
+
+    await showDashboard(data.user);
+
+  }catch(error){
+
+    console.error(error);
+
+    setMessage(loginMessage,t("loginError"));
+
+  }finally{
+
+    button.disabled = false;
+
+  }
+
+});
+
+/* LOAD ORDERS */
+
+async function loadOrders(){
+
+  if(dashboard.classList.contains("hidden")) return;
+
+  setMessage(
+    dashboardMessage,
+    t("loading"),
+    false
+  );
+
+  ordersList.innerHTML = "";
+
+  const {data,error} = await db
+    .from("orders")
+    .select(`
+      id,
+      order_number,
+      customer_name,
+      customer_phone,
+      total,
+      payment_method,
+      status,
+      created_at,
+      order_day,
+      order_items (
+        id,
+        product_name,
+        quantity,
+        unit_price,
+        line_total
+      )
+    `)
+    .order("created_at",{ascending:false});
+
+  if(error){
+
+    console.error(error);
+
+    setMessage(
+      dashboardMessage,
+      t("updateError")
+    );
+
+    return;
+
+  }
+
+  cachedOrders = data || [];
+
+  updateStatistics();
+
+  renderOrders();
+
+  setMessage(
+    dashboardMessage,
+    t("loaded"),
+    false
+  );
+
+}
+
+/* UPDATE STATISTICS */
+
+function updateStatistics(){
+
+  const todayOrders = getTodayOrders();
+  const pending = getPendingOrders();
+  const completed = getCompletedOrders();
+  const cancelled = getCancelledOrders();
+
+  document.getElementById("allCount").textContent =
+    todayOrders.length;
+
+  document.getElementById("completedCount").textContent =
+    completed.length;
+
+  document.getElementById("pendingCount").textContent =
+    pending.length;
+
+  document.getElementById("cancelledCount").textContent =
+    cancelled.length;
+
+}
+
+/* VIEW TITLE */
+
+function getViewTitle(){
+
+  if(currentView === "pending"){
+    return t("pendingTitle");
+  }
+
+  if(currentView === "completed"){
+    return t("completedTitle");
+  }
+
+  if(currentView === "cancelled"){
+    return t("cancelledTitle");
+  }
+
+  return t("todayTitle");
+
+}
+
+/* CHANGE VIEW */
+
+function changeView(view){
+
+  currentView = view;
+
+  document.querySelectorAll(".stat").forEach(stat=>{
+
+    stat.classList.toggle(
+      "active",
+      stat.dataset.view === view
+    );
+
+  });
+
+  document.getElementById("listTitle").textContent =
+    getViewTitle();
+
+  renderOrders();
+
+}
+
+document.querySelectorAll(".stat").forEach(stat=>{
+
+  stat.addEventListener("click",()=>{
+
+    changeView(stat.dataset.view);
+
+  });
+
+});
+
+/* RENDER ORDERS */
+
+function renderOrders(){
+
+  if(!dashboard || dashboard.classList.contains("hidden")){
+    return;
+  }
+
+  let visible = [];
+
+  if(currentView === "today"){
+
+    visible = getTodayOrders();
+
+  }else if(currentView === "pending"){
+
+    visible = getPendingOrders();
+
+  }else if(currentView === "completed"){
+
+    visible = getCompletedOrders();
+
+  }else if(currentView === "cancelled"){
+
+    visible = getCancelledOrders();
+
+  }
+
+  document.getElementById("listTitle").textContent =
+    getViewTitle();
+
+  document.getElementById("listCount").textContent =
+    `${visible.length} ${t("count")}`;
+
+  if(!visible.length){
+
+    ordersList.innerHTML = `
+      <div class="empty">
+        <strong>${t("noOrders")}</strong>
+        ${t("noOrdersText")}
+      </div>
+    `;
+
+    return;
+
+  }
+
+  ordersList.innerHTML = visible.map(order=>{
+
+    const items = Array.isArray(order.order_items)
+      ? order.order_items
+      : [];
+
+    const itemHtml = items.map(item=>`
+
+      <div class="item-row">
+
+        <span>
+          ${escapeHtml(item.product_name)}
+          × ${Number(item.quantity)}
+        </span>
+
+        <span>
+          ${sar(item.line_total)}
+        </span>
+
+      </div>
+
+    `).join("");
+
+    const isCompleted =
+      order.status === "completed";
+
+    const isCancelled =
+      order.status === "cancelled";
+
+    const payment =
+      order.payment_method === "online"
+        ? t("paymentOnline")
+        : t("paymentCash");
+
+    const statusLabels = {
+
+      new:t("new"),
+      preparing:t("preparing"),
+      ready:t("ready"),
+      completed:t("completed"),
+      cancelled:t("cancelled")
+
+    };
+
+    /*
+    الطلب الملغي لا يحصل على أي أزرار.
+    */
+
+    const stageButtons = isCancelled ? "" : [
+
+      {
+        status:"ready",
+        label:t("stageOrdered")
+      },
+
+      {
+        status:"preparing",
+        label:t("stagePreparing")
+      },
+
+      {
+        status:"completed",
+        label:t("stageDelivered")
+      }
+
+    ].map(stage=>{
+
+      const isCurrent =
+        order.status === stage.status;
+
+      return `
+
+        <button
+          class="status-stage-button ${isCurrent ? "active" : ""}"
+          data-status-id="${escapeHtml(order.id)}"
+          data-next-status="${stage.status}"
+          type="button">
+
+          ${stage.label}
+
+        </button>
+
+      `;
+
+    }).join("");
+
+    return `
+
+      <article class="order-card
+        ${isCompleted ? "completed-card" : ""}
+        ${isCancelled ? "cancelled-card" : ""}">
+
+        <div class="order-top">
+
+          <div>
+
+            <div class="order-date">
+              ${escapeHtml(dateText(order.created_at))}
+            </div>
+
+          </div>
+
+          <span class="status-badge
+            ${isCompleted ? "done" : ""}
+            ${isCancelled ? "cancelled" : ""}">
+
+            ${statusLabels[order.status] || escapeHtml(order.status)}
+
+          </span>
+
+        </div>
+
+        <div class="customer">
+
+          <div>
+
+            <div class="detail-label">
+              ${t("customer")}
+            </div>
+
+            <div class="detail-value">
+              ${escapeHtml(order.customer_name)}
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="detail-label">
+              ${t("mobile")}
+            </div>
+
+            <div class="detail-value">
+              ${escapeHtml(order.customer_phone)}
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="detail-label">
+              ${t("payment")}
+            </div>
+
+            <div class="detail-value">
+              ${payment}
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="detail-label">
+              ${t("pickup")}
+            </div>
+
+            <div class="detail-value">
+              ${t("pickupValue")}
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="items">
+
+          <div class="items-title">
+            ${t("items")}
+          </div>
+
+          ${itemHtml || '<div class="item-row">—</div>'}
+
+        </div>
+
+        <div class="order-bottom">
+
+          <div>
+
+            <div class="detail-label">
+              ${t("total")}
+            </div>
+
+            <div class="total">
+              ${sar(order.total)}
+            </div>
+
+          </div>
+
+          ${
+            !isCancelled
+              ? `
+                <div class="order-actions status-actions">
+                  ${stageButtons}
+                </div>
+              `
+              : ""
+          }
+
+        </div>
+
+      </article>
+
+    `;
+
+  }).join("");
+
+  /* ORDER STAGE BUTTONS */
+
+  ordersList.querySelectorAll("[data-next-status]")
+  .forEach(button=>{
+
+    button.addEventListener("click",async()=>{
+
+      await updateOrderStatus(
+        button.dataset.statusId,
+        button.dataset.nextStatus,
+        button
+      );
+
+    });
+
+  });
+
+}
+
+/* UPDATE ORDER STAGE */
+
+async function updateOrderStatus(
+  orderId,
+  nextStatus,
+  button
+){
+
+  const allowedStatuses = [
+    "ready",
+    "preparing",
+    "completed"
+  ];
+
+  if(!allowedStatuses.includes(nextStatus)){
+    return;
+  }
+
+  const order = cachedOrders.find(
+    item=>String(item.id) === String(orderId)
+  );
+
+  if(!order || order.status === "cancelled"){
+    return;
+  }
+
+  if(order.status === nextStatus){
+    return;
+  }
+
+  button.disabled = true;
+
+  const {error} = await db
+    .from("orders")
+    .update({
+      status:nextStatus
+    })
+    .eq("id",orderId);
+
+  if(error){
+
+    console.error(error);
+
+    setMessage(
+      dashboardMessage,
+      t("updateError")
+    );
+
+    await loadOrders();
+
+    return;
+
+  }
+
+  order.status = nextStatus;
+
+  updateStatistics();
+
+  /*
+  عند اختيار قيد التجهيز:
+  يختفي الطلب من النشطة وينتقل مباشرة للتجهيز.
+  */
+
+  if(nextStatus === "preparing"){
+
+    changeView("pending");
+
+  }
+
+  /*
+  عند إكمال الطلب:
+  ينتقل مباشرة إلى المكتملة.
+  */
+
+  else if(nextStatus === "completed"){
+
+    changeView("completed");
+
+  }
+
+  /*
+  عند اختيار تم الطلب:
+  يبقى في النشطة.
+  */
+
+  else{
+
+    renderOrders();
+
+  }
+
+  setMessage(
+    dashboardMessage,
+    t("statusUpdated"),
+    false
+  );
+
+}
+
+/* MANUAL REFRESH */
+
+document.getElementById("refreshButton")
+.addEventListener("click",async()=>{
+
+  await loadOrders();
+
+});
+
+/* SIGN OUT */
+
+document.getElementById("signOutButton")
+.addEventListener("click",async()=>{
+
+  const {error} = await db.auth.signOut();
+
+  if(error){
+
+    console.error(error);
+
+    setMessage(
+      dashboardMessage,
+      t("updateError")
+    );
+
+    return;
+
+  }
+
+  cachedOrders = [];
+
+  dashboard.classList.add("hidden");
+
+  loginPanel.classList.remove("hidden");
+
+  document.getElementById("password").value = "";
+
+  const signedInElement =
+    document.getElementById("signedInAs");
+
+  signedInElement.textContent = "";
+
+  delete signedInElement.dataset.email;
+
+  updateStatistics();
+
+  setMessage(
+    loginMessage,
+    t("signOutMessage"),
+    false
+  );
+
+});
+
+/* AUTOMATIC DAILY REFRESH */
+
+/*
+تحديث تلقائي عند منتصف الليل بتوقيت الرياض.
+*/
+
+function scheduleDailyRefresh(){
+
+  const now = new Date();
+
+  const parts = new Intl.DateTimeFormat("en-US",{
+
+    timeZone:"Asia/Riyadh",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hourCycle:"h23"
+
+  }).formatToParts(now);
+
+  const values = {};
+
+  parts.forEach(part=>{
+
+    values[part.type] = Number(part.value);
+
+  });
+
+  const secondsPassed =
+    values.hour * 3600 +
+    values.minute * 60 +
+    values.second;
+
+  const millisecondsUntilMidnight =
+    (86400 - secondsPassed) * 1000;
+
+  setTimeout(async()=>{
+
+    if(!dashboard.classList.contains("hidden")){
+
+      await loadOrders();
+
+    }
+
+    /*
+    بعد التحديث نحدد منتصف الليل التالي.
+    */
+
+    scheduleDailyRefresh();
+
+  },millisecondsUntilMidnight + 1000);
+
+}
+
+/* CHECK EXISTING SESSION */
+
+(async function init(){
+
+  const {data,error} = await db.auth.getSession();
+
+  if(error){
+
+    console.error(error);
+
+    setMessage(
+      loginMessage,
+      t("verifyError")
+    );
+
+    return;
+
+  }
+
+  if(data.session?.user){
+
+    await showDashboard(data.session.user);
+
+  }
+
+  scheduleDailyRefresh();
+
+})();
+
+</script>
+
+</body>
+</html>
